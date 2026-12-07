@@ -40,7 +40,7 @@
 
   // ---------- El fondo en movimiento del programa ----------
   // Degradado oscuro del azul de la marca, tres luces que orbitan despacio, dos corrientes onduladas abajo y motas que suben.
-  var MARCA = [56, 140, 235], NEGRO = [0, 0, 0], BLANCO = [255, 255, 255], AMBAR = [242, 163, 58];
+  var MARCA = [217, 74, 81], NEGRO = [0, 0, 0], BLANCO = [255, 255, 255], AMBAR = [242, 163, 58];
   var OSCURO = mezcla(NEGRO, MARCA, 0.16), TINTE = mezcla(NEGRO, MARCA, 0.46), FRIA = mezcla(MARCA, BLANCO, 0.25);
   var FONDOS = {
     // Como en la ventana del programa: arriba a la izquierda, abajo a la izquierda y a lo largo de la barra de arriba
