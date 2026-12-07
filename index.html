@@ -3,38 +3,433 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pincho Gicam · Próximamente</title>
-  <meta name="description" content="Pincho Gicam, de la familia de programas Pincho para Windows. Estamos preparando su web.">
-  <meta name="theme-color" content="#2a0d0d">
+  <title>Pincho Gicam · Programa para armerías: libros-registro, licencias y mostrador</title>
+  <meta name="description" content="Pincho Gicam: programa para Windows para armerías: libros-registro de armas y munición, reparaciones, licencias y guías de los clientes, cartas de porte, alquileres, facturación y caja de mostrador.">
+  <meta name="theme-color" content="#0b1a30">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pincho Gicam">
+  <meta property="og:description" content="Tu armería en regla, del libro-registro al mostrador.">
+  <meta property="og:url" content="https://pinchogicam.es/">
+  <meta property="og:image" content="https://pinchogicam.es/img/og-pincho.jpg">
   <link rel="canonical" href="https://pinchogicam.es/">
-  <link rel="icon" href="img/familia/gicam.webp" type="image/webp">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/estilos.css">
-  <style>
-    .proximamente { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 72px 0; }
-    .proximamente .logo-prox { width: 160px; height: 160px; margin: 0 auto 28px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
-    .proximamente h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
-    .proximamente .entradilla { margin: 18px auto 30px; }
-    .proximamente .datos-contacto { display: inline-grid; text-align: left; margin-top: 8px; }
-  </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<!-- El fondo en movimiento del programa, detrás de toda la página (js/movimiento.js) -->
 <canvas class="fondo-pagina fondo-vivo" data-fondo="pagina" aria-hidden="true"></canvas>
-<div class="aviso-desarrollo">Pincho Gicam está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.</div>
-<main>
-<section class="proximamente">
+
+<div class="aviso-desarrollo">
+  Pincho Gicam está en desarrollo. Si quieres probarlo antes que nadie, <a href="#contacto">escríbenos</a>.
+</div>
+
+<header class="barra">
   <div class="contenedor">
-    <img class="logo-prox" src="img/familia/gicam.webp" alt="Logotipo de Pincho Gicam" width="160" height="160">
-    <p class="antetitulo"><span>Pincho</span> Gicam · programa para Windows</p>
-    <h1>Muy pronto, su web</h1>
-    <p class="entradilla">Estamos preparando la página de Pincho Gicam. Mientras tanto, cuéntanos qué necesitas y te enseñamos el programa sin compromiso.</p>
-    <ul class="datos-contacto" id="contacto">
-      <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es?subject=Pincho%20Gicam">correo@octaviogarciaorts.es</a></span></li>
-      <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
-      <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
-    </ul>
+    <a class="marca" href="#">
+      <img src="img/logo-128.webp" alt="" width="58" height="58">
+      <span>Pincho <b>Gicam</b></span>
+    </a>
+    <button class="boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#incluye">Qué incluye</a></li>
+        <li><a href="#pantallas">En marcha</a></li>
+        <li><a href="#normativa">Normativa</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a class="boton boton-principal" href="#contacto">Pedir una demostración</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PORTADA: el programa tal cual es ============ -->
+<section class="portada">
+  <div class="contenedor">
+   <div class="portada-arriba">
+    <div class="portada-logo" data-logo>
+      <span class="halo" aria-hidden="true"></span>
+      <img src="img/logo-512.webp" alt="Logotipo de Pincho Gicam" width="512" height="512" draggable="false">
+      <span class="brillo" aria-hidden="true"></span>
+    </div>
+    <div class="portada-texto">
+      <p class="antetitulo"><span>Pincho</span> Gicam · programa para armerías</p>
+      <h1 data-palabras>Tu armería en regla, del libro al mostrador</h1>
+      <p class="rotativo" aria-hidden="true">Todo en uno: <span class="rotativo-caja"><span data-rotar="armas|munición|licencias|guías|reparaciones|alquileres|facturas|caja">armas</span></span></p>
+      <p class="entradilla">Pincho Gicam lleva los libros-registro de armas y munición, las licencias y guías de tus clientes, las reparaciones y los alquileres, junto con la factura y la caja del mostrador, en un solo programa para Windows. Cada venta se anota sola en su libro.</p>
+      <div class="acciones">
+        <a class="boton boton-principal" href="#contacto">Pedir una demostración</a>
+        <a class="boton-ver" href="#pantallas">
+          <span class="ver-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>
+          <span class="ver-texto"><b>Míralo en marcha</b></span>
+        </a>
+      </div>
+      <ul class="garantias">
+        <li>Cada venta se anota sola en su libro</li>
+        <li>Para Windows, en tu oficina o en la nube</li>
+        <li>Hablas directamente con quien lo programa</li>
+      </ul>
+    </div>
+   </div>
+
+    <!-- La pantalla de Inicio del programa, en directo: fondo en movimiento, reloj, tarjetas y gráfico (js/movimiento.js) -->
+    <div class="escaparate">
+      <div class="escaparate-cabecera">
+        <p class="en-directo"><span class="punto" aria-hidden="true"></span>En directo: así se ve el programa al abrirlo</p>
+        <div class="interruptor" role="group" aria-label="Tema del programa">
+          <span>Tema del programa</span>
+          <span class="interruptor-botones">
+            <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+            <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+          </span>
+        </div>
+        <div class="interruptor interruptor-menu" role="group" aria-label="Menú del programa">
+          <span>Menú</span>
+          <span class="interruptor-botones">
+            <button type="button" data-menu-modo="arriba" aria-pressed="true">Arriba</button>
+            <button type="button" data-menu-modo="lateral" aria-pressed="false">Lateral</button>
+          </span>
+        </div>
+      </div>
+
+      <figure class="app" id="app" data-tema="claro" data-menu="arriba" aria-label="Recreación de la pantalla de inicio de Pincho Gicam con datos de ejemplo">
+        <canvas class="fondo-vivo" data-fondo="programa" aria-hidden="true"></canvas>
+        <div class="app-lateral" aria-hidden="true">
+          <img class="lat-logo" src="img/logo-180.webp" alt="">
+          <img src="img/programa/lateral-monitor.webp" alt="">
+          <img src="img/programa/lateral-luna.webp" alt="">
+          <img src="img/programa/lateral-aspecto.webp" alt="">
+          <img src="img/programa/lateral-gota.webp" alt="">
+          <img src="img/programa/lateral-ventanas.webp" alt="">
+          <img src="img/programa/lateral-agenda.webp" alt="">
+          <img class="lat-salir" src="img/programa/lateral-salir.webp" alt="">
+        </div>
+        <!-- Menú lateral: el programa permite llevar el menú arriba o a la izquierda -->
+        <nav class="app-menulat" aria-label="Menú lateral del programa">
+          <div class="menulat-marca"><img src="img/logo-128.webp" alt=""><span>Pincho<b>Gicam</b></span></div>
+          <div class="menulat-buscar" aria-hidden="true"><span>Buscar en el menú…</span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Maestros</button><div class="menulat-items"><ul><li><img src="img/programa/menu-clientes.webp" alt="">Clientes / Proveedores</li><li><img src="img/programa/menu-articulos.webp" alt="">Artículos</li><li><img src="img/programa/menu-familias.webp" alt="">Familias</li><li><img src="img/programa/menu-operarios.webp" alt="">Operarios</li></ul></div></div>
+          <div class="menulat-grupo abierto"><button type="button" aria-expanded="true">Registros</button><div class="menulat-items"><ul><li>Registro de Armas</li><li>Registro de Munición</li><li>Registro de Reparaciones</li><li>Licencias de Armas</li><li>Registro de Armas de Aire</li><li>Cartas de Porte</li><li>Alquileres</li></ul></div></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Facturación</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Almacén</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Compras</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Tesorería</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Informes</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">Utilidades</button></div>
+          <div class="menulat-grupo"><button type="button" aria-expanded="false">CRM</button></div>
+        </nav>
+        <div class="app-principal">
+          <div class="app-menu">
+            <div class="menu-sup">
+              <button type="button" class="menu-op" data-menu aria-expanded="false" aria-controls="megamenu">Maestros</button>
+              <span class="menu-op">Registros</span><span class="menu-op">Facturación</span><span class="menu-op">Almacén</span><span class="menu-op">Compras</span><span class="menu-op">Tesorería</span><span class="menu-op">Utilidades</span><span class="menu-op">CRM</span>
+            </div>
+            <span class="menu-buscar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></span>
+            <span class="app-ventana" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="megamenu" id="megamenu" aria-label="Menú Maestros">
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-clientes.webp" alt="" loading="lazy">Clientes / Proveedores</span><span class="mega-op"><img src="img/programa/menu-articulos.webp" alt="" loading="lazy">Artículos</span><span class="mega-op"><img src="img/programa/menu-familias.webp" alt="" loading="lazy">Familias</span><span class="mega-op"><img src="img/programa/menu-almacen-stock.webp" alt="" loading="lazy">Municiones</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-operarios.webp" alt="" loading="lazy">Operarios</span><span class="mega-op"><img src="img/programa/menu-grupos-familias.webp" alt="" loading="lazy">Grupos de familias</span><span class="mega-op"><img src="img/programa/menu-clasificaciones.webp" alt="" loading="lazy">Clasificaciones</span><span class="mega-op"><img src="img/programa/menu-comerciales.webp" alt="" loading="lazy">Comerciales</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-tipo-iva.webp" alt="" loading="lazy">Tipos de IVA</span><span class="mega-op"><img src="img/programa/menu-formas-pago.webp" alt="" loading="lazy">Formas de pago</span><span class="mega-op"><img src="img/programa/menu-series.webp" alt="" loading="lazy">Series</span><span class="mega-op"><img src="img/programa/menu-bancos.webp" alt="" loading="lazy">Bancos</span></div>
+              <div class="mega-fila"><span class="mega-op"><img src="img/programa/menu-textos.webp" alt="" loading="lazy">Textos predeterminados</span><span class="mega-op"><img src="img/programa/menu-provincias.webp" alt="" loading="lazy">Provincias</span><span class="mega-op"><img src="img/programa/menu-paises.webp" alt="" loading="lazy">Países</span><span class="mega-op"><img src="img/programa/menu-zonas.webp" alt="" loading="lazy">Zonas</span></div>
+          </div>
+          </div>
+          <div class="app-pestanas" aria-hidden="true"><span class="pestana-inicio"><svg viewBox="0 0 24 24"><path d="M2.5 12L12 3.5l9.5 8.5h-3v8.5h-5v-6h-3v6h-5V12z"/></svg>Inicio</span><i></i></div>
+          <div class="app-inicio">
+            <div class="inicio-cabecera">
+              <span class="ejercicio" aria-hidden="true"><img src="img/programa/empresa-re.webp" alt="" width="52" height="48"><b class="flecha izq"></b><b data-anio>2026</b><b class="flecha der"></b></span>
+              <p class="saludo">
+                <span data-saludo>Buenas tardes</span><i>·</i><span data-fecha>lunes, 9 de noviembre de 2026</span><i>·</i><span class="hora"><img src="img/programa/icono-noticias.webp" alt="" width="22" height="22"><span data-hora>18:00</span></span>
+                <span class="saludo-extra"><i>·</i><span class="tiempo"><img src="img/programa/icono-tiempo.webp" alt="" width="44" height="34">21°/13°</span><span class="refran"><button type="button" data-refran="-1" aria-label="Refrán anterior">‹</button><span data-refran-texto>«Cuentas claras, amistades largas»</span><button type="button" data-refran="1" aria-label="Refrán siguiente">›</button></span></span>
+              </p>
+              <span class="usuario"><span><b>MARTA</b><small>Gerencia</small></span><span class="avatar" aria-hidden="true">M</span></span>
+            </div>
+
+            <div class="tarjetas">
+              <div class="tarjeta" style="--acento:#1f3864"><span class="t-titulo">Armas de fuego en existencia</span><b class="t-valor" data-valor="fuego">22</b><span class="t-detalle">En 2026: 26 entradas · 20 salidas</span></div>
+              <div class="tarjeta" style="--acento:#006994"><span class="t-titulo">Armas de aire en existencia</span><b class="t-valor" data-valor="aire">5</b><span class="t-detalle">En 2026: 10 entradas · 11 salidas</span></div>
+              <div class="tarjeta" style="--acento:#2e7d32"><span class="t-titulo">Reparaciones en el taller</span><b class="t-valor" data-valor="reparaciones">1</b><span class="t-detalle">En 2026: 9 entradas · 8 devueltas</span></div>
+              <div class="tarjeta" style="--acento:#c62828"><span class="t-titulo">Munición en existencia</span><b class="t-valor" data-valor="municion">85.430</b><span class="t-detalle">117 movimientos en 2026</span></div>
+              <div class="tarjeta" style="--acento:#f2a33a"><span class="t-titulo" data-titulo="mes">Ventas de noviembre · sin IVA</span><b class="t-valor" data-valor="mes">4.231,60 €</b><span class="t-detalle bien" data-detalle="mes">21 facturas</span></div>
+              <div class="tarjeta" style="--acento:#6a3d8f"><span class="t-titulo" data-titulo="ano">Ventas de 2026 · sin IVA</span><b class="t-valor" data-valor="ano">57.058,98 €</b><span class="t-detalle bien" data-detalle="ano">254 facturas</span></div>
+            </div>
+
+            <div class="zona">
+              <div class="bloque grafico">
+                <div class="grafico-cabecera">
+                  <span class="grafico-titulo" data-titulo="grafico">Facturado por meses (sin IVA)</span>
+                  <button type="button" class="tipo-boton" data-tipo-boton aria-haspopup="true" aria-expanded="false" aria-label="Tipo de gráfico" title="Tipo de gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" fill="#2f80d1"/><rect x="10" y="6" width="4" height="14" fill="#f2a33a"/><rect x="16" y="9" width="4" height="11" fill="#2f80d1"/></svg></button>
+                  <ul class="tipo-menu" data-tipo-menu role="menu" hidden>
+                    <li><button type="button" role="menuitemradio" data-tipo="barras" aria-checked="true">Barras</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="apiladas" aria-checked="false">Barras apiladas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="lineas" aria-checked="false">Líneas</button></li>
+                    <li><button type="button" role="menuitemradio" data-tipo="areas" aria-checked="false">Áreas</button></li>
+                  </ul>
+                </div>
+                <div class="grafico-lienzo">
+                  <span class="leyenda"><i class="ant"></i><span data-anio-ant>2025</span><i class="act"></i><span data-anio>2026</span></span>
+                  <svg class="grafico-svg" role="img" aria-label="Gráfico de lo facturado cada mes, este año y el anterior"></svg>
+                </div>
+              </div>
+              <div class="bloque listas">
+                <div class="listas-cabecera">
+                  <div class="listas-pestanas" role="tablist" aria-label="Listas de inicio">
+                    <button type="button" role="tab" aria-selected="true" data-lista="municion">Munición por familia</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="movimientos">Últimos movimientos de armas</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="deposito">Armas en depósito</button>
+                    <button type="button" role="tab" aria-selected="false" data-lista="reparaciones">Reparaciones abiertas</button>
+                  </div>
+                  <button type="button" class="listas-flecha" data-desplazar="-1" aria-label="Pestañas anteriores">‹</button><button type="button" class="listas-flecha" data-desplazar="1" aria-label="Más pestañas">›</button>
+                </div>
+                <div class="lista-caja">
+                  <table class="lista" data-tabla="municion"><thead><tr><th>Familia</th><th class="num">Existencias</th><th class="num">% del total</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="movimientos" hidden><thead><tr><th class="num">Asiento</th><th class="ocultable">Fecha</th><th>Arma</th><th>Calibre</th><th>Movimiento</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="deposito" hidden><thead><tr><th>Arma</th><th>Calibre</th><th class="ocultable">Nº de serie</th><th class="num">Días</th></tr></thead><tbody></tbody></table>
+                  <table class="lista" data-tabla="reparaciones" hidden><thead><tr><th class="num">Asiento</th><th>Arma</th><th class="ocultable">Entrada</th><th>Estado</th><th class="num">Días</th></tr></thead><tbody></tbody></table>
+                </div>
+              </div>
+            </div>
+
+            <div class="pie-inicio">
+              <div class="atajos" aria-label="Atajos">
+                <span class="atajo"><img src="img/programa/atajo-g-clientes.webp" alt="Clientes / Proveedores" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-g-armas.webp" alt="Registro de armas" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-g-municion.webp" alt="Registro de munición" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-g-reparaciones.webp" alt="Registro de reparaciones" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-g-licencias.webp" alt="Licencias de armas" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-g-aire.webp" alt="Registro de armas de aire" width="138" height="140"></span>
+                <span class="atajo"><img src="img/programa/atajo-g-cartas.webp" alt="Cartas de porte" width="138" height="140"></span>
+              </div>
+              <div class="opciones-inicio">
+                <label><input type="checkbox" data-con-iva> Importes con IVA</label>
+                <button type="button" class="actualizar" data-actualizar aria-label="Volver a calcular los indicadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="pie-captura">Recreación en directo de la pantalla de inicio, con el mismo fondo en movimiento que el programa. Cambia entre el menú de arriba y el lateral, abre el menú Maestros, cambia el tipo de gráfico con su botón, pasa por las listas o marca «Importes con IVA». Los datos son de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ INCLUYE: presentado como las hojas de un libro-registro ============ -->
+<section class="seccion" id="incluye">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Qué incluye</h2>
+      <p class="entradilla">Los libros que te pide la Intervención de Armas, los papeles de tus clientes y la venta en el mostrador, en un solo programa.</p>
+    </div>
+
+    <table class="lineas-factura">
+      <thead><tr><th scope="col">Libro</th><th scope="col">Qué lleva</th></tr></thead>
+      <tbody>
+        <tr><td>Registro de armas</td><td>Libros de armas de fuego, de aire, de fogueo, de visores y de herramientas. Cada asiento es un arma con su entrada (procedencia y guía) y su salida (comprador, licencia y documento), y se ve de un vistazo si está en existencia, si salió o si está facturada. Existencias a una fecha, partes de alta y de venta, y documentos escaneados.</td></tr>
+        <tr><td>Munición y pirotecnia</td><td>Entradas y salidas con el lector de código de barras, con la guía o la autorización, la licencia, la tasa y el transporte. Mientras escribes, ves las existencias que hay y las que quedarán. Partes de venta y de compra y resumen mensual.</td></tr>
+        <tr><td>Libros auxiliares</td><td>Cada familia de munición es una hoja del libro auxiliar, con su folio cada mes. La pólvora y la pirotecnia se cuentan en gramos, y cada caja sabe su peso y su materia explosiva.</td></tr>
+        <tr><td>Reparaciones</td><td>Libro del taller desde que entra el arma hasta que se devuelve, con el parte de reparación, la cesión temporal de un arma mientras dura y la solicitud de guía para devolverla.</td></tr>
+        <tr><td>Cartas de porte</td><td>Juntan las salidas de munición de un cliente en un día y calculan la cantidad, las cajas, el peso total y la materia explosiva, listas para imprimir.</td></tr>
+        <tr><td>Clientes y su documentación</td><td>Alta leyendo el DNI con el móvil, el lector o la cámara. Licencias de armas, caza, pesca o federativa, guías de pertenencia escaneadas, autorizaciones de cartuchería y recarga, y todo lo que ha hecho cada cliente con tu armería.</td></tr>
+        <tr><td>Alquileres</td><td>Tu parque de armas de alquiler con su guía, y cada alquiler seguido en el registro: reserva, entrega con su parte y retorno.</td></tr>
+        <tr><td>Venta y facturación</td><td>La factura vende armas, munición y pirotecnia directamente de los libros, pide y comprueba la documentación del comprador y, al emitirla, anota sola la salida en cada libro. Albaranes y presupuestos.</td></tr>
+        <tr><td>Caja de mostrador</td><td>Cobro con el cambio, mezclando efectivo y tarjeta, ticket y ticket regalo sin precios, cajón portamonedas y factura simplificada para las ventas al contado.</td></tr>
+        <tr><td>Almacén y etiquetas</td><td>Stock de todo lo que vendes, compras y gastos, y etiquetas con código de barras en hojas A4, con o sin precio.</td></tr>
+        <tr><td>Cobros, bancos y CRM</td><td>Cobros, pagos, movimientos bancarios, posibles clientes y oportunidades, como en el resto de la familia Pincho.</td></tr>
+        <tr><td>Estadísticas y Agenda</td><td>Ventas y márgenes comparados con el año anterior, con gráficos. Agenda de citas y tareas con recordatorios.</td></tr>
+        <tr><td>Utilidades de la armería</td><td>Chequeo de saltos en los libros, cierre de ejercicio con copia previa, la normativa de armas en PDF con buscador, permisos por usuario, copias de seguridad y cualquier lista a Excel.</td></tr>
+      </tbody>
+    </table>
+    <div class="total-factura" data-al-ver><span>EN EXISTENCIA</span><strong>Toda tu armería en un programa</strong></div>
+  </div>
+</section>
+
+<!-- ============ PANTALLAS: escenas de vídeo (js/escenas.js) ============ -->
+<section class="seccion" id="pantallas">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>El programa, en marcha</h2>
+      <p class="entradilla">Un vistazo rápido a las pantallas de Pincho Gicam. Si quieres verlo con calma y con tu forma de trabajar, te lo enseñamos en una demostración.</p>
+    </div>
+
+    <figure class="cine" data-escenas>
+      <div class="cine-marco">
+        <canvas class="cine-lienzo" role="img" aria-label="Escenas del programa: el registro de armas, la ficha de un arma, las fichas de munición y el stock de la tienda"></canvas>
+        <div class="cine-velo" aria-hidden="true"></div>
+        <p class="cine-titulo" aria-hidden="true"><span class="cine-num">01</span><span class="cine-texto">Cada arma, de la entrada a la venta</span></p>
+        <div class="cine-progreso" aria-hidden="true"></div>
+        <button class="cine-pausa" type="button" aria-label="Pausar las escenas" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+      <figcaption class="cine-pie">
+        <div><b>Armas</b><span>Cada asiento con su entrada, su salida y su situación.</span></div>
+        <div><b>Munición</b><span>Las fichas con sus cajas, su peso y sus existencias.</span></div>
+        <div><b>La tienda</b><span>El stock de todo lo demás que vendes.</span></div>
+      </figcaption>
+    </figure>
+
+    <p class="nota">Imágenes reales del programa con una armería y datos de ejemplo.</p>
+  </div>
+</section>
+
+<!-- ============ NORMATIVA: libros para la Intervención de Armas y facturas ============ -->
+<section class="seccion" id="normativa">
+  <div class="contenedor dos-columnas normativa-cabecera">
+    <div>
+      <p class="antetitulo">Normativa</p>
+      <h2>Los libros al día para la Intervención y las facturas como pide Hacienda</h2>
+      <p class="entradilla" style="margin-top:16px">Pincho Gicam lleva los libros-registro que exige el Reglamento de Armas y no te deja vender lo que no se puede vender.</p>
+      <ul class="marcas">
+        <li>No deja grabar ni vender con una licencia o una autorización caducada, ni con la guía de pertenencia de otro cliente, y si falta una, te deja darla de alta en ese momento.</li>
+        <li>Al emitir la factura, la salida se anota sola en cada libro, sin escribirla dos veces, y no deja facturar un arma que ya ha salido.</li>
+        <li>Avisa de números de serie y guías repetidos, de fechas fuera de orden y de la munición que quedaría en negativo.</li>
+      </ul>
+    </div>
+    <div class="papel-factura" data-al-ver role="img" aria-label="Ejemplo de carta de porte de munición con sus cajas y su peso">
+      <div class="sello" aria-hidden="true">✓ Licencia<br>vigente</div>
+      <header>
+        <div>
+          <div class="tipo">CARTA DE PORTE</div>
+          <div class="datos">Nº 0042 · salidas de munición del día<br>Cliente de ejemplo · licencia E</div>
+        </div>
+      </header>
+      <table>
+        <tr><td>Cartucho de caza cal. 12 · 10 cajas</td><td>250 ud.</td></tr>
+        <tr><td>Bala 308 Win 150 gr · 2 cajas</td><td>40 ud.</td></tr>
+        <tr><td>Peso total</td><td>11,4 kg</td></tr>
+      </table>
+      <div class="total">
+        <span class="vf">Datos de ejemplo · lista para imprimir y firmar</span>
+        <b>EXPLOSIVO<em>0,54 kg</em></b>
+      </div>
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <div class="normas">
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-antifraude" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M10 6h24a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4z"/><path d="M10 38a4 4 0 0 1 4-4h24"/><path d="M17 14h14M17 21h14M17 28h9"/></svg>
+          <span>Libros</span>
+        </div>
+        <p class="estado bien">Para la Intervención de Armas</p>
+        <h3>Libros-registro y partes</h3>
+        <p>Informes de cada registro por periodo, libros auxiliares mensuales de munición y pirotecnia con su folio, resumen mensual y libros de cierre. Los partes salen con los datos de tu armería, la firma del responsable y la cláusula de protección de datos del Registro Nacional de Armas.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/1993/01/29/137" target="_blank" rel="noopener">Real Decreto 137/1993 (Reglamento de Armas)</a>
+          <a href="https://www.boe.es/eli/es/rd/2015/10/30/989" target="_blank" rel="noopener">Real Decreto 989/2015 (pirotecnia y cartuchería)</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-verifactu" aria-hidden="true">
+          <b>VERI<i>*</i>FACTU</b>
+          <span>Preparado</span>
+        </div>
+        <p class="estado listo">Facturas, cuando toque</p>
+        <h3>VERI*FACTU y SII</h3>
+        <p>Si tu empresa lo activa, cada factura emitida se envía a la Agencia Tributaria y se imprime con su código QR. El Real Decreto-ley 43/2026 aplaza su obligación al 6 de octubre de 2028, pendiente de su convalidación en el Congreso. Si estás en el SII, las facturas se envían por esa vía.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/rd/2023/12/05/1007" target="_blank" rel="noopener">Real Decreto 1007/2023</a>
+          <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701" target="_blank" rel="noopener">Real Decreto-ley 43/2026</a>
+          <a href="https://www.boe.es/eli/es/rd/2016/12/02/596" target="_blank" rel="noopener">Real Decreto 596/2016 (SII)</a>
+        </p>
+      </article>
+      <article class="norma" data-al-ver>
+        <div class="distintivo d-electronica" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="6" y="13" width="36" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M12 19v10M36 19v10"/></svg>
+          <span>Efectivo</span>
+        </div>
+        <p class="estado bien">En el mostrador</p>
+        <h3>Pagos en efectivo y tickets</h3>
+        <p>El programa avisa cuando un cobro en efectivo llega a 1.000 €, también si la venta se reparte en varias facturas el mismo día. Las ventas al contado salen como factura simplificada, hasta 3.000 €.</p>
+        <p class="leyes">
+          <a href="https://www.boe.es/eli/es/l/2012/10/29/7" target="_blank" rel="noopener">Ley 7/2012 (límite de efectivo)</a>
+          <a href="https://www.boe.es/eli/es/rd/2012/11/30/1619" target="_blank" rel="noopener">Real Decreto 1619/2012 (facturación)</a>
+        </p>
+      </article>
+    </div>
+    <p class="nota">Normativa a diciembre de 2026. Los distintivos de esta sección son ilustrativos y no son logotipos oficiales de la Agencia Tributaria ni de la Guardia Civil.</p>
+  </div>
+</section>
+
+<!-- ============ DÓNDE TRABAJAR: RED LOCAL O NUBE ============ -->
+<section class="seccion" id="donde">
+  <div class="contenedor">
+    <div class="cabecera">
+      <p class="antetitulo">Tu oficina o la nube</p>
+      <h2>Trabaja donde te venga mejor</h2>
+      <p class="entradilla">Pincho Gicam se adapta a tu forma de trabajar: en los ordenadores de tu oficina o en la nube, para entrar desde cualquier sitio. Tú eliges, y puedes cambiar más adelante.</p>
+    </div>
+    <div class="modos">
+      <article class="modo" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><rect x="5" y="8" width="24" height="17" rx="2"/><path d="M13 31h8M17 25v6"/><rect x="31" y="6" width="12" height="28" rx="2"/><path d="M35 12h4M35 17h4"/><path d="M17 31v6h20v-3M17 37H9v4M37 37h4v4"/></svg>
+        </div>
+        <p class="estado bien">Sin cuota mensual</p>
+        <h3>En tu red local</h3>
+        <p>El programa y los datos se quedan en los ordenadores de tu oficina. Un equipo hace de servidor y el resto trabaja a la vez sobre los mismos datos, sin depender de internet para trabajar.</p>
+        <ul class="ventajas">
+          <li>Uno o varios puestos dentro de la oficina</li>
+          <li>Tus datos, en tus equipos</li>
+          <li>Sin gastos fijos por el servicio</li>
+        </ul>
+      </article>
+      <article class="modo modo-nube" data-al-ver>
+        <div class="modo-icono" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 36h22a8 8 0 0 0 1-15.9A12 12 0 0 0 14.3 17 9.5 9.5 0 0 0 14 36z"/><rect x="18.5" y="24" width="11" height="8" rx="1.5"/><path d="M20.5 24v-2.5a3.5 3.5 0 0 1 7 0V24"/></svg>
+        </div>
+        <p class="estado listo">Opcional, con cuota mensual</p>
+        <h3>En la nube, con AWS</h3>
+        <p>Si necesitas trabajar fuera de la oficina, el programa puede funcionar en los servidores de Amazon Web Services (AWS), la plataforma en la nube más utilizada del mundo, con la máxima seguridad. Entras desde cualquier lugar y a cualquier hora, con la misma información que en la oficina.</p>
+        <ul class="ventajas">
+          <li>Desde casa, de viaje o desde otra sede</li>
+          <li>Disponible las 24 horas, todos los días</li>
+          <li>La seguridad profesional de AWS</li>
+        </ul>
+        <p class="modo-nota">Esta opción tiene un coste mensual por el servicio en la nube. Te lo calculamos sin compromiso según los puestos que necesites.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO EMPEZAR ============ -->
+<section class="seccion seccion-niebla" id="como-empezar">
+  <div class="contenedor">
+    <div class="cabecera">
+      <h2>Cómo empezar</h2>
+      <p class="entradilla">Te acompañamos desde el primer día, también si vienes de otro programa.</p>
+    </div>
+    <ol class="pasos" data-al-ver>
+      <li><h3>Hablamos</h3><p>Nos cuentas cómo trabaja tu armería y te enseñamos el programa con una armería de ejemplo.</p></li>
+      <li><h3>Lo instalamos</h3><p>En los ordenadores de la tienda, con los datos de tu armería, tus libros y tu logotipo.</p></li>
+      <li><h3>Pasamos tus datos</h3><p>Clientes, artículos y proveedores desde tu programa anterior, para seguir sin perder nada.</p></li>
+      <li><h3>Seguimos contigo</h3><p>Asistencia remota cuando la necesites, copias de seguridad y actualizaciones automáticas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" id="preguntas">
+  <div class="contenedor">
+    <div class="cabecera"><h2>Preguntas frecuentes</h2></div>
+    <div class="preguntas">
+      <details><summary>¿Para qué armerías es?</summary><p>Para armerías que venden y reparan armas y munición y llevan los libros-registro que pide la Intervención de Armas. También lleva el parque de armas de alquiler, si lo tienes.</p></details>
+      <details><summary>¿Tengo que apuntar cada venta dos veces?</summary><p>No. La factura vende directamente de los libros: eliges el arma del registro o pasas las cajas de munición por el lector, el programa comprueba la documentación del comprador y, al emitirla, anota la salida en cada libro.</p></details>
+      <details><summary>¿Controla las licencias de mis clientes?</summary><p>Sí. Cada licencia y cada autorización muestra si está vigente y los días que le quedan. En el inicio ves las que caducan en los próximos 60 días, y el programa no deja vender con una caducada.</p></details>
+      <details><summary>¿Qué presento en la Intervención de Armas?</summary><p>El programa prepara los libros, los informes de cada registro por periodo, los libros auxiliares de munición con su folio y los partes, con los datos de tu armería. Salen por impresora, en PDF o por correo, listos para presentar.</p></details>
+      <details><summary>¿Cumple con VERI*FACTU y el SII?</summary><p>Las facturas están preparadas para VERI*FACTU, que el Real Decreto-ley 43/2026 ha aplazado al 6 de octubre de 2028 (pendiente de su convalidación en el Congreso). Si tu empresa está en el SII, las facturas se envían solas a la Agencia Tributaria.</p></details>
+      <details><summary>¿Puedo usarlo fuera de la tienda?</summary><p>Sí. Además de en tu red local, el programa puede funcionar en la nube de Amazon Web Services (AWS), de forma segura, para entrar desde cualquier lugar y a cualquier hora. Es una opción con una cuota mensual por el servicio en la nube; si no la necesitas, trabajas en tu red local sin gastos fijos.</p></details>
+      <details><summary>¿Puedo traer los datos de mi programa actual?</summary><p>Sí. Estudiamos tu caso y pasamos clientes, artículos y, si se puede, los asientos de tus libros.</p></details>
+      <details><summary>¿Está ya disponible?</summary><p>Está en la fase final de desarrollo. Si te interesa, escríbenos y te avisamos para que seas de los primeros en probarlo.</p></details>
+    </div>
+
     <div style="margin-top:72px">
-      <h2 style="font-size:1.35rem;margin-bottom:16px">La familia Pincho</h2>
+      <h3 style="margin-bottom:16px">Otros programas de la familia Pincho</h3>
+      <!-- Cuando cada programa tenga su web, cambia aquí su enlace -->
       <ul class="familia">
         <li><a href="https://pinchofacturacion.es"><img src="img/familia/facturacion.webp" alt="" width="96" height="96" loading="lazy"><span>Facturación</span></a></li>
         <li><a href="https://pinchotpv.es"><img src="img/familia/tpv.webp" alt="" width="96" height="96" loading="lazy"><span>TPV</span></a></li>
@@ -43,15 +438,47 @@
         <li><a href="https://pinchoresiduos.es"><img src="img/familia/residuos.webp" alt="" width="96" height="96" loading="lazy"><span>Residuos</span></a></li>
         <li><a href="https://octaviogarciaorts.es"><img src="img/familia/control-horario.webp" alt="" width="96" height="96" loading="lazy"><span>Control horario</span></a></li>
         <li><a href="https://octaviogarciaorts.es"><img src="img/familia/traslados.webp" alt="" width="96" height="96" loading="lazy"><span>Traslados</span></a></li>
-        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/gicam.webp" alt="" width="96" height="96"><span>Gicam</span></span></li>
+        <li class="actual"><span class="ficha" aria-current="page"><img src="img/familia/gicam.webp" alt="" width="96" height="96" loading="lazy"><span>Gicam</span></span></li>
       </ul>
     </div>
   </div>
 </section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor dos-columnas">
+    <div>
+      <h2>¿Lo vemos juntos?</h2>
+      <p class="entradilla">Cuéntanos a qué se dedica tu empresa y te enseñamos el programa sin compromiso.</p>
+      <ul class="datos-contacto">
+        <li><img src="img/iconos/correo.webp" alt="" width="64" height="64"><span><small>Correo</small><a href="mailto:correo@octaviogarciaorts.es">correo@octaviogarciaorts.es</a></span></li>
+        <li><img src="img/iconos/movil.webp" alt="" width="64" height="64"><span><small>Móvil</small><a href="tel:+34637442106">637 442 106</a></span></li>
+        <li><img src="img/iconos/telefono.webp" alt="" width="64" height="64"><span><small>Teléfono</small><a href="tel:+34966091133">96 609 11 33</a></span></li>
+      </ul>
+    </div>
+    <form class="formulario" id="formulario-contacto" data-correo="correo@octaviogarciaorts.es">
+      <div class="fila">
+        <label>Nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+      </div>
+      <div class="fila">
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Motivo
+          <select name="motivo"><option>Quiero una demostración</option><option>Quiero probarlo</option><option>Pedir presupuesto</option><option>Otra consulta</option></select>
+        </label>
+      </div>
+      <label>Mensaje<textarea name="mensaje" rows="4"></textarea></label>
+      <button class="boton boton-naranja" type="submit">Preparar el correo</button>
+      <p class="letra-pequena">Se abrirá tu programa de correo con el mensaje escrito para que lo envíes. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
 </main>
+
 <footer class="pie">
   <div class="contenedor">
-    <div>© 2026 Octavio García Orts</div>
+    <div>© <span id="anio">2026</span> Octavio García Orts</div>
     <nav aria-label="Legal">
       <a href="https://octaviogarciaorts.es">octaviogarciaorts.es</a>
       <a href="aviso-legal.html">Aviso legal</a>
@@ -59,6 +486,9 @@
     </nav>
   </div>
 </footer>
+
+<script src="js/principal.js"></script>
 <script src="js/movimiento.js"></script>
+<script src="js/escenas.js"></script>
 </body>
 </html>

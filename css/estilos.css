@@ -1,4 +1,4 @@
-/* Pincho Facturación — hoja de estilos
+/* Pincho Gicam — hoja de estilos
    Colores de la marca: el azul y el naranja de la pantalla de bienvenida del programa.
    Letra: Barlow, de la familia DIN, como los informes y facturas que imprime el programa. */
 
@@ -10,12 +10,12 @@
 @font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-sc-700.woff2") format("woff2"); }
 
 :root {
-  --tinta: #49201c;        /* azul Pincho */
+  --tinta: #49201c;        /* rojo Gicam */
   --tinta-2: #71332d;
   --naranja: #f29f2e;      /* naranja Pincho */
-  --azul-vivo: #d94a51;    /* el azul del fondo animado del programa (56,140,235) */
+  --azul-vivo: #d94a51;    /* el rojo del fondo animado del programa */
   --verde: #3aa874;
-  --fondo: #270d0c;        /* el azul más oscuro del fondo animado */
+  --fondo: #270d0c;        /* el rojo más oscuro del fondo animado */
   --papel: #311211;
   --niebla: #451d1a;
   --linea: rgba(255, 255, 255, .14);
@@ -873,3 +873,22 @@ main { overflow-x: clip; }
   .portada h1 .palabra > span, .js .portada-texto > :not(h1), .js .garantias li, .js .garantias li::before, .rotativo [data-rotar] i, .cine-titulo * { animation: none !important; }
   .portada-logo .brillo { display: none; }
 }
+
+
+/* ---------- «Míralo en marcha»: botón de cristal con su botón de reproducir ---------- */
+.boton-ver { display: inline-flex; align-items: center; gap: 14px; padding: 7px 22px 7px 7px; border-radius: 999px;
+  color: var(--texto); text-decoration: none; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s, border-color .2s, transform .2s; }
+.boton-ver:hover { background: rgba(255, 255, 255, .11); border-color: rgba(242, 159, 46, .55); transform: translateY(-1px); }
+.ver-play { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ffc77a, var(--naranja) 60%, #d9861a); box-shadow: 0 6px 18px -6px rgba(242, 159, 46, .8); }
+.ver-play svg { width: 20px; height: 20px; fill: #1d1300; margin-left: 2px; transition: transform .2s; }
+.boton-ver:hover .ver-play svg { transform: scale(1.12); }
+.ver-play::before, .ver-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(242, 159, 46, .7);
+  animation: ver-onda 2.4s ease-out infinite; }
+.ver-play::after { animation-delay: 1.2s; }
+@keyframes ver-onda { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+.ver-texto { display: flex; flex-direction: column; line-height: 1.15; }
+.ver-texto b { font-weight: 600; font-size: 1rem; }
+.ver-texto small { font-size: .82rem; color: var(--texto-2); margin-top: 3px; }
+@media (prefers-reduced-motion: reduce) { .ver-play::before, .ver-play::after { animation: none; opacity: 0; } }
