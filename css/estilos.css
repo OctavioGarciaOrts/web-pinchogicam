@@ -911,3 +911,33 @@ main { overflow-x: clip; }
 @media (max-width: 960px) { .apartado-rejilla { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @media (max-width: 620px) { .apartado-marca img { width: 72px; height: 72px; } .apartado .cine-marco { aspect-ratio: 4 / 3.6; } }
 
+/* ---------- Menú de la cabecera: pastillas con icono, como en octaviogarciaorts.es; la de la sección que se ve, encendida ---------- */
+:root { --menu-rgb: 217, 74, 81; }  /* el color de esta web */
+.menu { gap: 10px; }
+.menu a:not(.boton) { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; color: var(--texto-2);
+  border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); transition: color .2s, border-color .2s, background-color .2s, box-shadow .2s; }
+.menu a:not(.boton):hover, .menu a:not(.boton):focus-visible { color: var(--texto); border-color: rgba(var(--menu-rgb), .7); background: rgba(var(--menu-rgb), .12); }
+.menu a.activo { color: var(--texto); border-color: rgba(var(--menu-rgb), .85); background: rgba(var(--menu-rgb), .16); box-shadow: 0 0 22px -6px rgba(var(--menu-rgb), .7); }
+.menu-icono { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--naranja); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.menu-icono .relleno { fill: var(--naranja); }
+.menu a:hover .menu-icono { transform: scale(1.15) rotate(-6deg); }
+.menu .boton .menu-icono { stroke: currentColor; }
+.menu .boton .menu-icono .relleno { fill: currentColor; }
+.menu .boton { gap: 8px; }
+.menu a { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 961px) {
+  .barra .contenedor { gap: 14px; }
+  .marca { gap: 8px; }
+  .marca img { width: 48px; height: 48px; }
+  .marca span { font-size: 1.25rem; white-space: nowrap; }
+  .menu { gap: 5px; }
+  .menu a:not(.boton) { padding: 7px 10px; gap: 6px; font-size: 15px; }
+  .menu .boton { padding: 9px 13px; font-size: 15px; }
+  .menu .boton .menu-icono { display: none; }
+}
+@media (max-width: 960px) {
+  .menu { gap: 0; }
+  .menu a:not(.boton) { display: flex; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--linea); border-radius: 0; background: none; box-shadow: none; }
+  .menu a.activo { color: var(--naranja); }
+}
+@media (prefers-reduced-motion: reduce) { .menu-icono { transition: none; } }

@@ -15,7 +15,7 @@
       botonMenu.setAttribute('aria-expanded', abierto ? 'true' : 'false');
     });
     menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { menu.classList.remove('abierto'); botonMenu.setAttribute('aria-expanded', 'false'); }
+      if (e.target.closest && e.target.closest('a')) { menu.classList.remove('abierto'); botonMenu.setAttribute('aria-expanded', 'false'); }
     });
   }
 
