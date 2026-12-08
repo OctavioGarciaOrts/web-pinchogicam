@@ -225,12 +225,7 @@
   }
   var logo = document.querySelector('[data-logo]');
   if (logo) {
-    // Al pulsarlo da una vuelta
-    logo.addEventListener('click', function () {
-      if (quieto) return;
-      logo.classList.remove('gira'); void logo.offsetWidth; logo.classList.add('gira');
-    });
-    logo.addEventListener('animationend', function (e) { if (e.animationName === 'logo-gira') logo.classList.remove('gira'); });
+    // Al pulsarlo hace un efecto al azar: está en js/bola.js
     // Con el ratón se inclina hacia él, como una moneda que se mira de lado
     if (!quieto && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
       var portada = document.querySelector('.portada') || document.body;
