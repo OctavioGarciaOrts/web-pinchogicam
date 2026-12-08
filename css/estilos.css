@@ -892,3 +892,19 @@ main { overflow-x: clip; }
 .ver-texto b { font-weight: 600; font-size: 1rem; }
 .ver-texto small { font-size: .82rem; color: var(--texto-2); margin-top: 3px; }
 @media (prefers-reduced-motion: reduce) { .ver-play::before, .ver-play::after { animation: none; opacity: 0; } }
+
+/* ---------- Pincho Agenda: apartado con su vídeo ---------- */
+.apartado-rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.apartado-marca { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.apartado-marca img { width: 96px; height: 96px; flex: none; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+.apartado-marca .estado { margin-bottom: 8px !important; }
+.apartado-para { margin: 0; font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); }
+.apartado-texto h2 { margin-bottom: 14px; }
+.apartado-texto .entradilla { font-size: 1.08rem; }
+.destacados { margin-top: 18px; }
+.destacados li { font-size: .98rem; line-height: 1.5; }
+.ventajas.destacados li::before { background-color: var(--naranja); }
+.apartado .cine-marco { aspect-ratio: 16 / 10.5; }
+.apartado .cine .nota { margin-top: 12px; }
+@media (max-width: 960px) { .apartado-rejilla { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 620px) { .apartado-marca img { width: 72px; height: 72px; } .apartado .cine-marco { aspect-ratio: 4 / 3.6; } }
