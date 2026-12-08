@@ -910,3 +910,13 @@ main { overflow-x: clip; }
 .apartado .cine .nota { margin-top: 12px; }
 @media (max-width: 960px) { .apartado-rejilla { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @media (max-width: 620px) { .apartado-marca img { width: 72px; height: 72px; } .apartado .cine-marco { aspect-ratio: 4 / 3.6; } }
+
+/* ---------- WhatsApp en los datos de contacto ---------- */
+.icono-whatsapp { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 14px; box-sizing: border-box;
+  background: linear-gradient(145deg, #2fd16b, #149b4b); border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 20px -10px rgba(20, 155, 75, .9); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.icono-whatsapp svg { width: 32px; height: 32px; }
+.icono-whatsapp .burbuja { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; }
+.icono-whatsapp .auricular { fill: #fff; }
+.datos-contacto li:hover .icono-whatsapp { transform: translateY(-2px) rotate(-6deg) scale(1.06); }
+.dato-whatsapp a { color: #5be38f; }
