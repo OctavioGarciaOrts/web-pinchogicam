@@ -714,6 +714,10 @@ details p { color: var(--texto-2); max-width: 70ch; padding-bottom: 8px; }
 /* ---------- Pantallas medianas y móviles ---------- */
 @media (max-width: 960px) {
   .boton-menu { display: inline-grid; place-items: center; }
+  /* El botón del menú, pegado al margen derecho con el mismo hueco que el logo a la izquierda */
+  .barra .contenedor { gap: 0; }
+  .marca { margin-right: 12px; min-width: 0; }
+  .boton-menu { margin-left: auto; flex: none; }
   .menu {
     display: none; position: absolute; top: 84px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
     background: rgba(39, 13, 12, .96); border-bottom: 1px solid var(--linea); padding: 8px 24px 20px;
