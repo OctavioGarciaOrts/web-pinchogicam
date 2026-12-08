@@ -911,5 +911,3 @@ main { overflow-x: clip; }
 @media (max-width: 960px) { .apartado-rejilla { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 @media (max-width: 620px) { .apartado-marca img { width: 72px; height: 72px; } .apartado .cine-marco { aspect-ratio: 4 / 3.6; } }
 
-/* ---------- WhatsApp en los datos de contacto (icono en img/iconos/whatsapp.webp, como los demás) ---------- */
-.dato-whatsapp a { color: #5be38f; }
