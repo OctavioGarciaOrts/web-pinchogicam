@@ -201,15 +201,17 @@
   var nombres = Object.keys(EFECTOS).filter(function (n) { return n !== 'agujero' || planetas.length; });
 
   logo.addEventListener('click', function () {
-    if (ocupado) return;
+    // Mientras cambia de logotipo (Pincho Talleres, js/tipos.js) no empieza otro efecto
+    if (ocupado || logo.classList.contains('volteando')) return;
     var posibles = nombres.filter(function (n) { return n !== ultimo; });
     var nombre = posibles[Math.floor(Math.random() * posibles.length)];
     ultimo = nombre;
     ocupado = true;
+    logo.classList.add('en-efecto');
     // El reflejo que barre la bola se esconde mientras dura el efecto
     if (brillo) brillo.style.visibility = 'hidden';
     var anims;
     try { anims = EFECTOS[nombre](); } catch (e) { anims = []; }
-    esperar(anims).then(function () { ocupado = false; if (brillo) brillo.style.visibility = ''; });
+    esperar(anims).then(function () { ocupado = false; logo.classList.remove('en-efecto'); if (brillo) brillo.style.visibility = ''; });
   });
 })();
