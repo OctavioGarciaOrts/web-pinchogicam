@@ -634,7 +634,8 @@ details p { color: var(--texto-2); max-width: 70ch; padding-bottom: 8px; }
   font: 400 1rem/1.4 var(--cuerpo); padding: 12px 14px; border-radius: 8px;
   border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.07); color: #ffffff;
 }
-.formulario select option { color: #301f1d; }
+.formulario select option { background: var(--niebla); color: var(--texto); }
+.formulario select option:checked { background: var(--tinta); }
 .formulario input:focus, .formulario select:focus, .formulario textarea:focus { outline: 2px solid var(--naranja); outline-offset: 1px; border-color: transparent; }
 .formulario .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .formulario .letra-pequena { font-size: .85rem; color: #c5a6a3; margin: 0; }
