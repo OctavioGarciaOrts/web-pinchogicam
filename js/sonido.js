@@ -1,23 +1,19 @@
 // Sonidos de la página: un clic suave en los botones y un sonido propio para cada efecto de la bola.
 // - Se fabrican aquí mismo con el navegador (Web Audio): no se descarga ningún fichero de sonido.
 // - Volumen bajo. Solo suenan al pulsar (nunca al pasar el ratón por encima).
-// - El altavoz de la barra de arriba los quita o los pone. Si se quitan, el navegador recuerda solo
-//   esa elección (la palabra «no»); no es una cookie ni sirve para reconocer a nadie.
+// - El altavoz de la barra de arriba los quita o los pone solo durante esa visita: no se guarda nada en el
+//   navegador (decisión de Octavio, para no tener que mencionarlo en los textos legales).
 // - Quien tenga pedido «reducir movimiento» en su equipo empieza sin sonido (puede ponerlo con el altavoz).
 // - js/bola.js llama a PinchoSonido.tocar('centrifugado'), ('explosion'), etc. al empezar cada efecto.
 (function () {
   'use strict';
-  var CLAVE = 'sonido';
   var VOLUMEN = 0.5;
   var Contexto = window.AudioContext || window.webkitAudioContext;
   var boton = document.querySelector('[data-sonido]');
   if (!Contexto) { if (boton) boton.hidden = true; return; }
 
-  function leer() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
-  function guardar(v) { try { if (v && !quieto) localStorage.removeItem(CLAVE); else localStorage.setItem(CLAVE, v ? 'si' : 'no'); } catch (e) {} }
   var quieto = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var guardado = leer();
-  var activo = guardado === 'si' ? true : guardado === 'no' ? false : !quieto;
+  var activo = !quieto;
 
   var ctx = null, salida = null, ruidoBuf = null;
   function preparar() {
@@ -168,7 +164,6 @@
   if (boton) {
     boton.addEventListener('click', function () {
       activo = !activo;
-      guardar(activo);
       pintar();
       tocar('clic');
     });
