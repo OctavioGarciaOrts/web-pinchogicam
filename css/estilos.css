@@ -942,3 +942,36 @@ main { overflow-x: clip; }
   .menu a.activo { color: var(--naranja); }
 }
 @media (prefers-reduced-motion: reduce) { .menu-icono { transition: none; } }
+
+/* ---------- Altavoz de la barra: quita o pone los sonidos (js/sonido.js) ---------- */
+.barra nav { margin-left: auto; }
+.boton-sonido { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--linea); background: rgba(255, 255, 255, .04); color: var(--texto-2); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.boton-sonido:hover { color: var(--texto); border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); }
+.boton-sonido:focus-visible { outline: 2px solid var(--naranja); outline-offset: 2px; }
+.boton-sonido svg { width: 20px; height: 20px; }
+.boton-sonido .mudo { display: none; }
+.boton-sonido.silenciado .ondas { display: none; }
+.boton-sonido.silenciado .mudo { display: inline; }
+.boton-sonido.silenciado { opacity: .7; }
+@media (max-width: 960px) {
+  .barra nav { margin-left: 0; order: 4; }
+  .boton-sonido { order: 2; margin-left: auto; }
+  .boton-menu { order: 3; margin-left: 10px; }
+}
+.marca span { white-space: nowrap; }
+/* Con el altavoz, la barra necesita la versión compacta hasta más ancho */
+@media (max-width: 1340px) and (min-width: 961px) {
+  .barra .contenedor { gap: 14px; }
+  .marca { gap: 8px; }
+  .marca img { width: 48px; height: 48px; }
+  .marca span { font-size: 1.25rem; }
+  .menu { gap: 5px; }
+  .menu a:not(.boton) { padding: 7px 10px; gap: 6px; font-size: 15px; }
+  .menu .boton { padding: 9px 13px; font-size: 15px; }
+  .menu .boton .menu-icono { display: none; }
+  .boton-sonido { width: 36px; height: 36px; }
+}
+@media (max-width: 1100px) and (min-width: 961px) {
+  .menu a:not(.boton) .menu-icono { display: none; }
+  .menu a:not(.boton) { padding: 7px 9px; }
+}

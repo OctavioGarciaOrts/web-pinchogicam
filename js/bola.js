@@ -2,6 +2,7 @@
 // y sin repetir el anterior. Al acabar vuelve siempre a su sitio y sigue latiendo y flotando.
 // En la web de la casa, algunos efectos mueven también los programas que giran a su alrededor.
 // Quien tenga pedido «reducir movimiento» no ve ninguno.
+// Si la página tiene js/sonido.js, cada efecto suena a su manera (en las webs de programas no hay sonido).
 (function () {
   'use strict';
   var logo = document.querySelector('[data-logo]');
@@ -210,6 +211,7 @@
     logo.classList.add('en-efecto');
     // El reflejo que barre la bola se esconde mientras dura el efecto
     if (brillo) brillo.style.visibility = 'hidden';
+    if (window.PinchoSonido) window.PinchoSonido.tocar(nombre);
     var anims;
     try { anims = EFECTOS[nombre](); } catch (e) { anims = []; }
     esperar(anims).then(function () { ocupado = false; logo.classList.remove('en-efecto'); if (brillo) brillo.style.visibility = ''; });
