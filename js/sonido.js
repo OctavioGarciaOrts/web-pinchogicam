@@ -5,6 +5,9 @@
 //   navegador (decisión de Octavio, para no tener que mencionarlo en los textos legales).
 // - Quien tenga pedido «reducir movimiento» en su equipo empieza sin sonido (puede ponerlo con el altavoz).
 // - js/bola.js llama a PinchoSonido.tocar('centrifugado'), ('explosion'), etc. al empezar cada efecto.
+// - Juego de sonidos «disparo» (Gicam, armerías; petición de Octavio 13-dic):
+//     <html data-son-tema="disparo">  → toda la página suena a disparos (clic y efectos de la bola).
+//     data-son="disparo" en un elemento → solo los enlaces y botones de dentro (tarjeta de Gicam en la principal).
 (function () {
   'use strict';
   var VOLUMEN = 0.5;
@@ -148,9 +151,78 @@
     }
   };
 
-  function tocar(nombre) {
-    if (!activo || !SONIDOS[nombre] || !preparar()) return;
-    try { SONIDOS[nombre](ctx.currentTime + 0.01); } catch (e) {}
+  // ---- Juego «disparo»: todo sintetizado (ruido filtrado + golpe grave), sin ficheros ----
+  // Un disparo: chasquido seco, cuerpo, golpe grave y una cola que se apaga (eco del campo de tiro)
+  function tiro(t, fuerza, cola) {
+    cola = cola || 0.7;
+    ruido(t, 'highpass', [[0, 1800], [0.05, 900]], [[0.001, 0.9 * fuerza], [0.012, 0.35 * fuerza], [0.05, 0]]);
+    ruido(t, 'lowpass', [[0, 5200], [0.28, 260]], [[0.001, 0.75 * fuerza], [0.04, 0.3 * fuerza], [0.14, 0.08 * fuerza], [0.3, 0]]);
+    tono('sine', t, [[0, 170], [0.22, 38]], [[0.002, 0.9 * fuerza], [0.08, 0.35 * fuerza], [0.26, 0]]);
+    ruido(t + 0.02, 'lowpass', [[0, 1100], [cola, 140]], [[0.02, 0.1 * fuerza], [cola * 0.4, 0.04 * fuerza], [cola, 0]]);
+  }
+  // Casquillo de latón que rebota en el suelo
+  function casquillo(t, vol) {
+    [0, 0.13, 0.22, 0.28].forEach(function (d, i) {
+      var v = vol / (i + 1);
+      tono('sine', t + d, [[0, 4100], [0.1, 4050]], [[0.002, v], [0.12 - i * 0.02, 0]]);
+      tono('sine', t + d, [[0, 6300], [0.06, 6250]], [[0.002, v * 0.6], [0.07, 0]]);
+    });
+  }
+  // Cerrojo o corredera: dos chasquidos metálicos (cha-chac)
+  function cerrojo(t, vol) {
+    ruido(t, 'bandpass', [[0, 2300], [0.05, 1800]], [[0.002, vol], [0.05, 0]], 3);
+    tono('square', t, [[0, 900], [0.03, 600]], [[0.002, vol * 0.15], [0.03, 0]]);
+    ruido(t + 0.16, 'bandpass', [[0, 3100], [0.05, 2600]], [[0.002, vol * 1.2], [0.06, 0]], 3);
+    tono('square', t + 0.16, [[0, 1300], [0.03, 800]], [[0.002, vol * 0.18], [0.035, 0]]);
+  }
+  // Percutor en vacío (clic seco, sin disparo)
+  function enVacio(t, vol) {
+    ruido(t, 'highpass', [[0, 3000], [0.02, 3000]], [[0.001, vol], [0.02, 0]]);
+    tono('triangle', t, [[0, 2600], [0.02, 1900]], [[0.001, vol * 0.3], [0.025, 0]]);
+  }
+  // Bala que rebota y se aleja silbando
+  function rebote(t, vol) {
+    var o = tono('sine', t, [[0, 2900], [0.55, 820]], [[0.01, vol], [0.4, vol * 0.5], [0.6, 0]]);
+    var lfo = ctx.createOscillator(), prof = ctx.createGain();
+    lfo.frequency.value = 23; prof.gain.value = 60;
+    lfo.connect(prof); prof.connect(o.frequency);
+    lfo.start(t); lfo.stop(t + 0.65);
+    ruido(t, 'bandpass', [[0, 3500], [0.5, 1200]], [[0.01, vol * 0.5], [0.5, 0]], 6);
+  }
+
+  var DISPAROS = {
+    // Un disparo corto para los botones
+    clic: function (t) { tiro(t, 0.36, 0.35); },
+    // Ráfaga de ametralladora (1,5 s)
+    centrifugado: function (t) {
+      for (var i = 0; i < 9; i++) tiro(t + 0.12 + i * 0.1, 0.5 + (i % 2) * 0.08, i === 8 ? 0.9 : 0.22);
+      casquillo(t + 1.25, 0.05);
+    },
+    // Escopetazo y recarga de corredera (1,7 s)
+    explosion: function (t) {
+      tiro(t, 1.25, 1.2);
+      tono('sine', t, [[0, 95], [0.4, 30]], [[0.003, 0.6], [0.45, 0]]);
+      cerrojo(t + 1.0, 0.35);
+    },
+    // Disparo y bala que rebota (1 s)
+    gelatina: function (t) { tiro(t, 0.8, 0.6); rebote(t + 0.12, 0.13); },
+    // Disparo y el casquillo cae al suelo cuando aterriza la bola (1,35 s)
+    salto: function (t) { tiro(t + 0.05, 0.85, 0.7); casquillo(t + 1.05, 0.11); },
+    // Disparo y casquillo dando vueltas hasta pararse (1,5 s)
+    moneda: function (t) { tiro(t, 0.85, 0.7); casquillo(t + 0.6, 0.09); casquillo(t + 1.26, 0.07); },
+    // Disparo con eco que se aleja (1 s)
+    onda: function (t) { tiro(t + 0.14, 1, 0.5); tiro(t + 0.44, 0.35, 0.3); tiro(t + 0.72, 0.15, 0.3); },
+    // Carga el arma despacio y dispara al soltar (1,9 s)
+    agujero: function (t) { cerrojo(t + 0.2, 0.3); tiro(t + 0.9, 1.15, 1); casquillo(t + 1.5, 0.07); },
+    // Se encasquilla: clic, clic... y por fin dispara (0,85 s)
+    fallo: function (t) { enVacio(t, 0.25); enVacio(t + 0.2, 0.25); cerrojo(t + 0.32, 0.22); tiro(t + 0.62, 0.8, 0.5); }
+  };
+
+  var temaPagina = document.documentElement.getAttribute('data-son-tema');
+  function tocar(nombre, tema) {
+    var tabla = (tema || temaPagina) === 'disparo' ? DISPAROS : SONIDOS;
+    if (!activo || !tabla[nombre] || !preparar()) return;
+    try { tabla[nombre](ctx.currentTime + 0.01); } catch (e) {}
   }
   window.PinchoSonido = { tocar: tocar, activo: function () { return activo; } };
 
@@ -173,7 +245,12 @@
   // Clic en los botones y enlaces principales (la bola tiene sus propios sonidos)
   var SELECTOR = '.boton, .boton-ver, .menu a, .boton-menu, .planeta, .marca, .pie a, .formulario button';
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest(SELECTOR);
+    if (!e.target.closest) return;
+    // Enlaces y botones dentro de un elemento con su propio juego (data-son="disparo")
+    var propio = e.target.closest('a, button');
+    var zona = propio && propio !== boton && propio.closest('[data-son]');
+    if (zona) { tocar('clic', zona.getAttribute('data-son')); return; }
+    var el = e.target.closest(SELECTOR);
     if (!el || el === boton) return;
     tocar('clic');
   });
