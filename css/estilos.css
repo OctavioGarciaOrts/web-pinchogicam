@@ -926,6 +926,10 @@ main { overflow-x: clip; }
 .menu .boton .menu-icono .relleno { fill: currentColor; }
 .menu .boton { gap: 8px; }
 .menu a { white-space: nowrap; }
+/* Que el nombre de la web no se meta debajo del menú en pantallas de 1200 a 1600 px */
+.marca { flex: none; }
+.menu { gap: 8px; }
+.menu a:not(.boton) { padding: 9px 13px; }
 @media (max-width: 1180px) and (min-width: 961px) {
   .barra .contenedor { gap: 14px; }
   .marca { gap: 8px; }
@@ -975,3 +979,30 @@ main { overflow-x: clip; }
   .menu a:not(.boton) .menu-icono { display: none; }
   .menu a:not(.boton) { padding: 7px 9px; }
 }
+
+/* ---------- Pincho IA: apartado con conversación de ejemplo ---------- */
+.ia-titulo { margin: 30px 0 12px; font-size: 1.2rem; }
+.ia-privacidad li { font-size: .97rem; }
+.apartado-texto > .nota { margin-top: 18px; }
+.chat-ia { margin: 0; }
+.chat-ia-marco { background: var(--cristal); border: 1px solid var(--linea); border-radius: 18px; padding: 18px 20px 22px; box-shadow: var(--sombra-captura); backdrop-filter: blur(6px); }
+.chat-ia-cabecera { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--linea); font-family: var(--titulos); font-weight: 700; letter-spacing: .04em; }
+.chat-ia-cabecera img { width: 28px; height: 28px; }
+.chat-ia-luz { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: #7fe0ae; box-shadow: 0 0 0 4px rgba(127, 224, 174, .15); }
+.chat-ia-yo { margin: 0 0 16px auto; max-width: 82%; width: fit-content; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: rgba(var(--menu-rgb, 72, 72, 219), .28); border: 1px solid rgba(var(--menu-rgb, 72, 72, 219), .45); }
+.chat-ia-ella { max-width: 94%; padding: 14px 16px; border-radius: 16px 16px 16px 4px; background: rgba(255, 255, 255, .06); border: 1px solid var(--linea); }
+.chat-ia-ella p { margin: 0 0 10px; }
+.chat-ia-ella table { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+.chat-ia-ella th { text-align: left; font-weight: 600; color: var(--texto-2); border-bottom: 1px solid var(--linea); padding: 6px 8px; }
+.chat-ia-ella td { padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.chat-ia-ella th:not(:first-child), .chat-ia-ella td:not(:first-child) { text-align: right; }
+.chat-ia-exportar { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0 !important; }
+.chat-ia-exportar span { font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(242, 159, 46, .16); color: #ffc77a; }
+.chat-ia-escribe { display: flex; gap: 5px; margin: 16px 0 0; }
+.chat-ia-escribe span { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-2); opacity: .4; animation: chat-ia-punto 1.4s ease-in-out infinite; }
+.chat-ia-escribe span:nth-child(2) { animation-delay: .2s; }
+.chat-ia-escribe span:nth-child(3) { animation-delay: .4s; }
+@keyframes chat-ia-punto { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+@media (min-width: 961px) { #pincho-ia .apartado-rejilla { align-items: start; } .chat-ia { position: sticky; top: 130px; } }
+@media (prefers-reduced-motion: reduce) { .chat-ia-escribe span { animation: none; } }
+@media (max-width: 620px) { .chat-ia-marco { padding: 14px 14px 18px; } .chat-ia-yo { max-width: 92%; } .chat-ia-ella { max-width: 100%; } }

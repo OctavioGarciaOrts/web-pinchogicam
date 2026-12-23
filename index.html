@@ -271,6 +271,7 @@
         <tr><td>Cobros, bancos y CRM</td><td>Cobros, pagos, movimientos bancarios, posibles clientes y oportunidades, como en el resto de la familia Pincho.</td></tr>
         <tr><td>Estadísticas y Agenda</td><td>Ventas y márgenes comparados con el año anterior, con gráficos. Agenda de citas y tareas con recordatorios.</td></tr>
         <tr><td>Utilidades de la armería</td><td>Chequeo de saltos en los libros, cierre de ejercicio con copia previa, la normativa de armas en PDF con buscador, permisos por usuario, copias de seguridad y cualquier lista a Excel.</td></tr>
+        <tr><td>Pincho IA</td><td>Pregunta a tus datos con tus palabras, por escrito o dictando, y pasa la respuesta a Excel, Word o PDF. Lee facturas y albaranes de tus proveedores y los deja listos para revisar y ordena las observaciones con un clic. Desactivado de serie: lo activa la empresa, con el proveedor de IA que elija.</td></tr>
       </tbody>
     </table>
     <div class="total-factura" data-al-ver><span>EN EXISTENCIA</span><strong>Toda tu armería en un programa</strong></div>
@@ -385,6 +386,52 @@
     </figure>
   </div>
 </section>
+
+<!-- ============ PINCHO IA (común a los programas de gestión; fuente: PinchoManual\comun\pincho-ia.md) ============ -->
+<section class="seccion apartado" id="pincho-ia">
+  <div class="contenedor apartado-rejilla">
+    <div class="apartado-texto">
+      <div class="apartado-marca">
+        <img src="img/pincho-ia.webp" alt="" width="120" height="120" loading="lazy">
+        <div>
+          <p class="estado listo">Incluido en Pincho Gicam</p>
+          <p class="apartado-para">Común a los programas de gestión Pincho</p>
+        </div>
+      </div>
+      <h2>Pincho IA</h2>
+      <p class="entradilla">Pregunta a tus datos con tus propias palabras. Pincho IA busca en tu empresa, te da la respuesta al momento, lee los papeles de tus proveedores y pone en orden lo que escribes deprisa. Viene desactivado: lo enciendes tú, si lo quieres.</p>
+      <ul class="ventajas destacados">
+        <li>Pregunta por escrito o dictando: ventas, cobros, existencias, comparaciones con otros periodos… La respuesta se pasa a Excel, Word, PDF o imagen.</li>
+        <li>Lee facturas y albaranes de tus proveedores: arrástralas al chat o déjalas en una carpeta común. Quedan en «Facturas recibidas» o «Albaranes recibidos» para que una persona las revise: nada se registra solo.</li>
+        <li>«Ordenar el texto» en las observaciones: un clic las deja claras, viendo el antes y el después, y no cambia nada hasta que lo aceptas.</li>
+        <li>Solo consulta: no modifica, no borra ni paga nada por su cuenta.</li>
+        <li>También puedes conectar la IA que ya usas, como Claude, incluso desde el móvil, con un código de un solo uso que puedes anular cuando quieras.</li>
+      </ul>
+      <h3 class="ia-titulo">Tus datos, bajo tu control</h3>
+      <ul class="ventajas ia-privacidad">
+        <li>Lo activa la empresa y lo da usuario a usuario, con permisos para cada función.</li>
+        <li>Tú eliges qué tipos de datos se comparten. Las contraseñas, la configuración, las cuentas bancarias y los datos personales sensibles nunca salen; los datos de empleados y de contacto, solo si el responsable lo autoriza.</li>
+        <li>Funciona con el proveedor de IA que elijas: Claude u otros compatibles. Los datos van directos de tu equipo a tu proveedor, sin pasar por nosotros, y el consumo lo pagas tú a tu proveedor según lo que uses.</li>
+        <li>Cada consulta queda registrada en el programa, con términos de uso y contrato de encargo de tratamiento para cumplir el RGPD.</li>
+      </ul>
+      <p class="nota">Necesita conexión a internet. Las respuestas las da una inteligencia artificial y pueden contener errores: revísalas antes de tomar decisiones.</p>
+    </div>
+    <figure class="chat-ia" data-al-ver>
+      <div class="chat-ia-marco" role="img" aria-label="Ejemplo de conversación con Pincho IA, con datos inventados">
+        <div class="chat-ia-cabecera"><img src="img/pincho-ia.webp" alt="" width="28" height="28"><span>Pincho IA</span><span class="chat-ia-luz"></span></div>
+        <p class="chat-ia-yo">¿Cómo van las reparaciones de este mes?</p>
+        <div class="chat-ia-ella">
+          <p>Este mes llevas 28 reparaciones:</p>
+          <table><thead><tr><th scope="col">Estado</th><th scope="col">Reparaciones</th></tr></thead><tbody><tr><td>Entregadas</td><td>18</td></tr><tr><td>En el taller</td><td>7</td></tr><tr><td>Esperando pieza</td><td>3</td></tr></tbody></table>
+          <p class="chat-ia-exportar"><span>Excel</span><span>Word</span><span>PDF</span><span>Imagen</span></p>
+        </div>
+        <p class="chat-ia-escribe" aria-hidden="true"><span></span><span></span><span></span></p>
+      </div>
+      <figcaption class="nota">Ejemplo con datos inventados.</figcaption>
+    </figure>
+  </div>
+</section>
+
 
 <!-- ============ NORMATIVA: libros para la Intervención de Armas y facturas ============ -->
 <section class="seccion" id="normativa">
@@ -535,6 +582,7 @@
       <details><summary>¿Necesito otro programa para la facturación de la empresa?</summary><p>No. Pincho Gicam integra todo lo que ofrece Pincho Facturación: compras y gastos, cobros y bancos, stock, informes, libros de IVA y diseño de documentos. Podrás trabajar solo en modo Gicam o en modo Gicam + Facturación, según lo que necesites. Este segundo modo está en desarrollo.</p></details>
       <details><summary>¿Puedo usarlo fuera de la tienda?</summary><p>Sí. Además de en tu red local, el programa puede funcionar en la nube de Amazon Web Services (AWS), de forma segura, para entrar desde cualquier lugar y a cualquier hora. Es una opción con una cuota mensual por el servicio en la nube; si no la necesitas, trabajas en tu red local sin gastos fijos.</p></details>
       <details><summary>¿Puedo traer los datos de mi programa actual?</summary><p>Sí. Estudiamos tu caso y pasamos clientes, artículos y, si se puede, los asientos de tus libros.</p></details>
+      <details><summary>¿Qué es Pincho IA y qué datos envía?</summary><p>Es un asistente de inteligencia artificial incluido en el programa para preguntar a tus datos con tus palabras, leer facturas de proveedores y ordenar textos. Viene desactivado: lo activa la empresa, usuario a usuario, con el proveedor de IA que elija (Claude u otros compatibles), y el consumo se paga directamente a ese proveedor. Solo envía la pregunta y los datos necesarios para responderla, de los tipos que la empresa haya autorizado; las contraseñas, la configuración, las cuentas bancarias y los datos personales sensibles nunca salen. Los documentos que le pasas sí se envían enteros, para poder leerlos. Los datos van directos de tu equipo a tu proveedor de IA, sin pasar por nosotros, y cada consulta queda registrada en el programa.</p></details>
       <details><summary>¿Está ya disponible?</summary><p>Está en la fase final de desarrollo. Si te interesa, escríbenos y te avisamos para que seas de los primeros en probarlo.</p></details>
     </div>
 
